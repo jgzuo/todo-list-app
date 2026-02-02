@@ -1,0 +1,215 @@
+{
+  "project": {
+    "name": "Apple Todo List - Phase 1 优化",
+    "version": "3.0.0",
+    "description": "为 Apple 风格 Todo List 应用添加 5 大核心优化功能：深色模式、键盘快捷键、任务搜索、自然语言解析、拖拽排序",
+    "repository": "/Users/zuojg/Downloads/AI/Code/todo-list-app",
+    "current_state": {
+      "version": "2.0.0",
+      "features": [
+        "任务 CRUD",
+        "截止日期",
+        "提醒系统",
+        "标签管理",
+        "优先级",
+        "逾期检测",
+        "6种过滤器",
+        "统计面板"
+      ],
+      "architecture": "单文件 HTML（内嵌 CSS/JS）",
+      "language": "Vanilla JavaScript (ES6+)",
+      "styling": "CSS Variables + Flexbox/Grid"
+    }
+  },
+
+  "phase_1_requirements": {
+    "features": [
+      {
+        "id": "F1",
+        "name": "深色模式",
+        "priority": "P0",
+        "description": "实现深色/浅色主题切换，支持系统偏好自动检测",
+        "acceptance_criteria": [
+          "右上角主题切换按钮（太阳/月亮图标）",
+          "CSS Variables 深色主题覆盖",
+          "系统偏好检测 (prefers-color-scheme)",
+          "主题选择持久化到 localStorage",
+          "所有 UI 元素在两种主题下正确显示"
+        ],
+        "technical_specs": {
+          "css": "[data-theme='dark'] 选择器覆盖变量",
+          "js": "initTheme(), applyTheme(), updateThemeIcon() 方法",
+          "storage": "theme: 'light' | 'dark'"
+        }
+      },
+      {
+        "id": "F2",
+        "name": "键盘快捷键",
+        "priority": "P0",
+        "description": "完整的键盘快捷键系统，提升操作效率",
+        "acceptance_criteria": [
+          "Help Modal 显示所有快捷键列表",
+          "N: 新建任务（聚焦输入框）",
+          "Cmd+K: 聚焦搜索",
+          "Cmd+E: 编辑选中任务",
+          "Delete: 删除选中任务",
+          "Space: 切换完成状态",
+          "↑/↓: 选择上/下任务",
+          "1-6: 切换过滤器",
+          "Esc: 关闭弹窗/取消选择",
+          "?: 显示帮助"
+        ],
+        "technical_specs": {
+          "css": "shortcuts-modal-overlay, shortcuts-modal 样式",
+          "js": "bindGlobalKeyboardShortcuts(), navigateTodos(), selectTodo()",
+          "interaction": "事件委托 + 键盘事件监听"
+        }
+      },
+      {
+        "id": "F3",
+        "name": "任务搜索",
+        "priority": "P0",
+        "description": "实时任务搜索，支持文本/标签/优先级搜索",
+        "acceptance_criteria": [
+          "实时搜索输入框（防抖 300ms）",
+          "搜索任务文本内容",
+          "搜索标签",
+          "搜索优先级（高/中/低）",
+          "搜索结果文本高亮显示",
+          "清除搜索按钮",
+          "搜索结果计数显示",
+          "Cmd+K 快捷键聚焦搜索"
+        ],
+        "technical_specs": {
+          "css": "search-bar, search-input, highlight 样式",
+          "js": "searchTodos(), highlightText(), 防抖机制",
+          "filter": "搜索集成到现有过滤器系统"
+        }
+      },
+      {
+        "id": "F4",
+        "name": "自然语言解析",
+        "priority": "P0",
+        "description": "智能解析输入文本，自动提取日期/时间/标签/优先级",
+        "acceptance_criteria": [
+          "解析日期关键词（今天、明天、下周、2月3日）",
+          "解析时间（下午3点、9:00、上午）",
+          "提取标签 (@工作)",
+          "提取优先级 (#高/#中/#低)",
+          "实时预览解析结果",
+          "混合输入支持：'明天下午3点开会 @工作 #高'",
+          "手动输入优先于 NLP 解析"
+        ],
+        "technical_specs": {
+          "class": "NaturalLanguageParser",
+          "patterns": {
+            "date": "正则表达式匹配日期关键词",
+            "time": "正则表达式匹配时间",
+            "tag": "/@([^\\s#@]+)/g",
+            "priority": "/#(高|中|低)/i"
+          },
+          "preview": "nlp-preview 实时显示解析结果"
+        }
+      },
+      {
+        "id": "F5",
+        "name": "拖拽排序",
+        "priority": "P1",
+        "description": "拖拽任务卡片重新排序",
+        "acceptance_criteria": [
+          "拖拽手柄（6点图标）悬停显示",
+          "拖拽时半透明效果",
+          "拖拽目标位置指示（上线/下线）",
+          "释放后重新排序",
+          "排序持久化",
+          "拖拽动画效果"
+        ],
+        "technical_specs": {
+          "html": "draggable='true' 属性",
+          "events": "dragstart, dragover, dragleave, drop",
+          "js": "initDragAndDrop(), reorderTodos()",
+          "visual": ".dragging, .drag-over CSS 类"
+        }
+      }
+    ]
+  },
+
+  "architecture_constraints": {
+    "must_maintain": [
+      "单文件架构（HTML + CSS + JS）",
+      "无外部依赖",
+      "LocalStorage 持久化",
+      "AppleTodoApp 类结构",
+      "现有功能不受影响"
+    ],
+    "design_system": {
+      "colors": "保持 Apple 色彩体系（#007AFF 蓝, #FF3B30 红, #34C759 绿）",
+      "typography": "-apple-system, SF Pro 字体",
+      "spacing": "现有圆角、阴影、间距系统",
+      "animations": "cubic-bezier(0.4, 0, 0.2, 1) 缓动"
+    }
+  },
+
+  "implementation_order": [
+    "深色模式",
+    "键盘快捷键",
+    "任务搜索",
+    "自然语言解析",
+    "拖拽排序"
+  ],
+
+  "testing_checklist": {
+    "dark_mode": [
+      "主题切换正常",
+      "系统偏好检测",
+      "所有颜色正确",
+      "LocalStorage 持久化",
+      "深色/浅色对比度符合 WCAG AA"
+    ],
+    "keyboard_shortcuts": [
+      "所有快捷键响应",
+      "输入框输入时不触发",
+      "Help Modal 正常显示",
+      "任务选择高亮",
+      "方向键导航"
+    ],
+    "search": [
+      "实时搜索响应",
+      "文本高亮显示",
+      "搜索结果准确",
+      "清除按钮工作",
+      "Cmd+K 聚焦"
+    ],
+    "nlp": [
+      "日期解析准确",
+      "时间解析准确",
+      "标签提取正确",
+      "优先级识别正确",
+      "预览实时显示",
+      "复杂输入解析"
+    ],
+    "drag_drop": [
+      "拖拽启动",
+      "视觉反馈清晰",
+      "放置位置准确",
+      "排序持久化",
+      "动画流畅"
+    ]
+  },
+
+  "github_actions": {
+    "repository": "新建 GitHub repository",
+    "branch": "main",
+    "commit_message": "feat: Phase 1 优化 - 深色模式、键盘快捷键、搜索、NLP、拖拽",
+    "tag": "v3.0.0",
+    "release_notes": "Phase 1 核心优化功能"
+  },
+
+  "success_metrics": {
+    "functional": "所有功能正常工作",
+    "performance": "搜索响应 < 300ms，NLP 解析 < 100ms",
+    "compatibility": "Chrome/Safari/Firefox/Edge 最新版本",
+    "accessibility": "WCAG 2.1 AA 级别",
+    "code_quality": "无 console.log，错误处理完善，代码注释清晰"
+  }
+}
